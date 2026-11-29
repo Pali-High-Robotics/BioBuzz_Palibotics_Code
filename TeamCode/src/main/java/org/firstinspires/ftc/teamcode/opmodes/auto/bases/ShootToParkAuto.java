@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.opmodes.auto;
+package org.firstinspires.ftc.teamcode.opmodes.auto.bases;
 
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
@@ -29,7 +29,7 @@ public abstract class ShootToParkAuto extends BaseAutonomous {
 
     @Override
     protected void buildPaths() {
-        start = poseFactory.of(58.75, 9.75, 270);
+        start = poseFactory.of(58.75, 8.00, 270);
         launchtoPark = poseFactory.of(12.75, 94.75, 270);
         launchtoParkControl1 = poseFactory.of(14.75, 40.75, 0);
 

@@ -62,7 +62,8 @@ public class Chassis {
 
         double drive = -gamepad.left_stick_y * RobotConstants.DRIVE_SPEED;
         double strafe = -gamepad.left_stick_x * RobotConstants.STRAFE_SPEED;
-        double turn = -gamepad.right_stick_x * RobotConstants.TURN_SPEED;
+        double turnMultiplier = isSlowTurn(gamepad) ? RobotConstants.SLOW_TURN_FACTOR : 1.0;
+        double turn = -gamepad.right_stick_x * RobotConstants.TURN_SPEED * turnMultiplier;
 
         DrivePowers powers = new DrivePowers(drive, strafe, turn);
 
@@ -71,6 +72,13 @@ public class Chassis {
         }
 
         follower.manual(powers);
+    }
+
+    /**
+     * Returns true if any D-pad button is held down to enable half-speed rotation.
+     */
+    public boolean isSlowTurn(Gamepad gamepad) {
+        return gamepad.dpad_up || gamepad.dpad_down || gamepad.dpad_left || gamepad.dpad_right;
     }
 
     /**

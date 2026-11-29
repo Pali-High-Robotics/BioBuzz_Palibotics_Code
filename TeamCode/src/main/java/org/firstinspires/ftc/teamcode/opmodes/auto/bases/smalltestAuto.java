@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.opmodes.auto;
+package org.firstinspires.ftc.teamcode.opmodes.auto.bases;
 
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -10,22 +10,22 @@ import com.pedropathing.paths.Path;
 import org.firstinspires.ftc.teamcode.config.lib.Alliance;
 
 /**
- * Autonomous routine that drives directly from the start position to park.
+ * Autonomous routine for testing.
  */
-public abstract class ParkAuto extends BaseAutonomous {
+public abstract class smalltestAuto extends BaseAutonomous {
 
     protected Pose start;
     protected Pose park;
     protected Path parkPath;
 
-    public ParkAuto(Alliance alliance) {
+    public smalltestAuto(Alliance alliance) {
         super(alliance);
     }
 
     @Override
     protected void buildPaths() {
-        start = poseFactory.of(9.75, 131.75, 270);
-        park = poseFactory.of(13.75, 117.75, 270);
+        start = poseFactory.of(131.75, 131.75, 270);
+        park = poseFactory.of(81.91, 129.83, 90);
 
         parkPath = Paths.line(start, park).linear(start, park);
     }
