@@ -55,7 +55,7 @@ public class RobotConstants {
     public static double LAUNCH_ARC_SPAN_DEGREES = 120.0;
     public static double SNAP_CAPTURE_RADIUS_INCHES = HALF_TILE_INCHES;
 
-    public static final Pose defaultPose = new Pose(131.75, 131.75, Math.toRadians(270));
+    public static final Pose defaultPose = new Pose(59.15, 31.35, Math.toRadians(270));
     public static final Pose AudienceRedShoot = new Pose(58.33, 11.66, Math.toRadians(270));
     public static final Pose RearRedShoot = new Pose(58.33, 129.83, Math.toRadians(90));
     public static final Pose RearBlueShoot = new Pose(81.91, 129.83, Math.toRadians(90));
