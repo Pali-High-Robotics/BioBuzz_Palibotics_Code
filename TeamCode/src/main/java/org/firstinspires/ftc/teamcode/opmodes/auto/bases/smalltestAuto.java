@@ -1,42 +1,52 @@
 package org.firstinspires.ftc.teamcode.opmodes.auto.bases;
 
-import static com.pedropathing.ivy.pedro.PedroCommands.follow;
-
-import com.pedropathing.api.Paths;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.math.Pose;
-import com.pedropathing.paths.Path;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.config.lib.Alliance;
 
 /**
- * Autonomous routine for testing.
+ * One-file autonomous routine for simple point-to-point testing.
+ * Coordinates are authored for {@link Alliance#RED} and automatically mirrored for {@link Alliance#BLUE}.
  */
 public abstract class smalltestAuto extends BaseAutonomous {
 
-    protected Pose start;
-    protected Pose park;
-    protected Path parkPath;
+    @Autonomous(name = "RedSimpleTest", group = "Autonomous", preselectTeleOp = "Red")
+    public static class Red extends smalltestAuto {
+        public Red() {
+            super(Alliance.RED);
+        }
+    }
+
+    @Autonomous(name = "BlueSimpleTest", group = "Autonomous", preselectTeleOp = "Blue")
+    public static class Blue extends smalltestAuto {
+        public Blue() {
+            super(Alliance.BLUE);
+        }
+    }
+
+    private AutoSequence auto;
 
     public smalltestAuto(Alliance alliance) {
-        super(alliance);
+        super(alliance, Alliance.RED);
     }
 
     @Override
     protected void buildPaths() {
-        start = poseFactory.of(131.75, 131.75, 270);
-        park = poseFactory.of(81.91, 129.83, 90);
-
-        parkPath = Paths.line(start, park).linear(start, park);
+        auto = sequence()
+                .startAt(131.75, 131.75, 270)
+                .lineTo(81.91, 129.83, 90)
+                .stopAll();
     }
 
     @Override
     protected Pose getStartPose() {
-        return start;
+        return auto.getStartPose();
     }
 
     @Override
     protected Command getRoutine() {
-        return follow(follower, parkPath);
+        return auto.build();
     }
 }

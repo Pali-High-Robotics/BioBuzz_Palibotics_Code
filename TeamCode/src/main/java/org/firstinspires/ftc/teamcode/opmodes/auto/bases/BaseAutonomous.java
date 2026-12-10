@@ -20,21 +20,48 @@ import org.firstinspires.ftc.teamcode.config.lib.PoseStorage;
 public abstract class BaseAutonomous extends LinearOpMode {
 
     protected final Alliance alliance;
+    protected final Alliance homeAlliance;
     protected final PoseFactory poseFactory;
     protected Robot robot;
     protected Follower follower;
 
     /**
-     * Creates an autonomous base instance.
-     * Base waypoints are authored for RED alliance; BLUE alliance is mirrored across the field center (72, 72).
+     * Creates an autonomous base instance with an explicit home alliance.
+     * Waypoints are authored for {@code homeAlliance}; if {@code alliance != homeAlliance},
+     * all poses are mirrored 180 degrees around the field center (72, 72).
      *
-     * @param alliance Competition match alliance.
+     * @param alliance     Competition match alliance being run.
+     * @param homeAlliance Alliance that the routine's coordinates were authored for.
+     */
+    public BaseAutonomous(Alliance alliance, Alliance homeAlliance) {
+        this.alliance = alliance;
+        this.homeAlliance = homeAlliance;
+        this.poseFactory = createPoseFactory(alliance, homeAlliance);
+    }
+
+    /**
+     * Creates an autonomous base instance assuming {@link Alliance#RED} as the home alliance.
+     *
+     * @param alliance Competition match alliance being run.
      */
     public BaseAutonomous(Alliance alliance) {
-        this.alliance = alliance;
-        this.poseFactory = (alliance == Alliance.BLUE)
+        this(alliance, Alliance.RED);
+    }
+
+    /**
+     * Creates a {@link PoseFactory} that mirrors around (72, 72) when {@code alliance != homeAlliance}.
+     */
+    public static PoseFactory createPoseFactory(Alliance alliance, Alliance homeAlliance) {
+        return (alliance != homeAlliance)
                 ? PoseFactory.degrees().mirrorAroundPoint(72, 72)
                 : PoseFactory.degrees();
+    }
+
+    /**
+     * Creates a new {@link AutoSequence} bound to this routine's robot, follower, and mirrored {@link PoseFactory}.
+     */
+    protected AutoSequence sequence() {
+        return new AutoSequence(robot, follower, poseFactory);
     }
 
     /**

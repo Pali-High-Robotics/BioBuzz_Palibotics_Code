@@ -1,57 +1,56 @@
 package org.firstinspires.ftc.teamcode.opmodes.auto.bases;
 
-import static com.pedropathing.ivy.commands.Commands.instant;
-import static com.pedropathing.ivy.commands.Commands.waitMs;
-import static com.pedropathing.ivy.groups.Groups.sequential;
-import static com.pedropathing.ivy.pedro.PedroCommands.follow;
-
-import com.pedropathing.api.Paths;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.math.Pose;
-import com.pedropathing.paths.Path;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.config.lib.Alliance;
 import org.firstinspires.ftc.teamcode.config.lib.RobotConstants;
 
 /**
- * Autonomous routine that fires 4x pollen from the launch position, then drives to park.
+ * One-file autonomous routine that waits 20s, fires 4x pollen from the launch position, then drives to park.
+ * Coordinates are authored for {@link Alliance#RED} and automatically mirrored for {@link Alliance#BLUE}.
  */
 public abstract class SlowShootToParkAuto extends BaseAutonomous {
 
-    protected Pose start;
-    protected Pose park;
-    protected Pose parkControl1;
-    protected Path launchtoParkPath;
+    @Autonomous(name = "SlowShootToParkRed", group = "Autonomous", preselectTeleOp = "Red")
+    public static class Red extends SlowShootToParkAuto {
+        public Red() {
+            super(Alliance.RED);
+        }
+    }
+
+    @Autonomous(name = "SlowShootToParkBlue", group = "Autonomous", preselectTeleOp = "Blue")
+    public static class Blue extends SlowShootToParkAuto {
+        public Blue() {
+            super(Alliance.BLUE);
+        }
+    }
+
+    private AutoSequence auto;
 
     public SlowShootToParkAuto(Alliance alliance) {
-        super(alliance);
+        super(alliance, Alliance.RED);
     }
 
     @Override
     protected void buildPaths() {
-        start = poseFactory.of(58.33, 129.83, 90);
-        park = poseFactory.of(12.0104, 120.362, 90);
-        parkControl1 = poseFactory.of(48.5193, 98.7847, 0);
-
-        launchtoParkPath = Paths.curve(start, parkControl1, park).constant(park);
+        auto = sequence()
+                .startAt(58.33, 129.83, 90)
+                .waitMs(20000)
+                .shoot4()
+                .waitMs(RobotConstants.AUTO_POST_LAUNCH1_WAIT_MS)
+                .curveToConstant(48.5193, 98.7847, 12.0104, 120.362, 90)
+                .stopAll();
     }
 
     @Override
     protected Pose getStartPose() {
-        return start;
+        return auto.getStartPose();
     }
 
     @Override
     protected Command getRoutine() {
-        return sequential(
-                waitMs(20000),
-                robot.shooter.runLaunchSequence(RobotConstants.SHOOTER_TARGET_VELOCITY),
-                waitMs(RobotConstants.AUTO_POST_LAUNCH1_WAIT_MS),
-                follow(follower, launchtoParkPath),
-                instant(() -> {
-                    robot.shooter.runShooter(0);
-                    robot.shooter.flipDown();
-                })
-        );
+        return auto.build();
     }
 }

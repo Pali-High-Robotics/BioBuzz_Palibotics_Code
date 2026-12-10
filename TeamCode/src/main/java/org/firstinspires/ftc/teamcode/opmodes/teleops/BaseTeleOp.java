@@ -17,7 +17,7 @@ import org.firstinspires.ftc.teamcode.opmodes.CommandOpMode;
  *   <li><b>Left Stick X:</b> Strafe left / right</li>
  *   <li><b>Right Stick X:</b> Turn left / right</li>
  *   <li><b>D-pad (Hold):</b> Half-speed rotation</li>
- *   <li><b>Left Bumper:</b> Auto-align / snap to nearest alliance shooting pose (if within 1/2 tile)</li>
+ *   <li><b>Left Bumper:</b> Auto-align / snap to nearest point on alliance launch arc (if within 1/2 tile)</li>
  *   <li><b>Left Trigger:</b> Manual shooter speed (proportional)</li>
  *   <li><b>Right Trigger:</b> Intake speed (proportional); right bumper toggles direction</li>
  *   <li><b>Y Button:</b> Toggle flipper servo position (up/down)</li>
@@ -90,7 +90,7 @@ public class BaseTeleOp extends CommandOpMode {
         triggerWasHeld = triggerHeld;
 
         if (gamepad1.leftBumperWasPressed()) {
-            Pose target = robot.chassis.findClosestAlliancePose(alliance, RobotConstants.TILE_SIZE_INCHES);
+            Pose target = robot.chassis.findClosestAlliancePose(alliance, RobotConstants.SNAP_CAPTURE_RADIUS_INCHES);
             if (target != null) {
                 robot.chassis.snapToPose(target);
             }

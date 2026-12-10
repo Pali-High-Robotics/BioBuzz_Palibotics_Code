@@ -15,6 +15,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.config.lib.Alliance;
+import org.firstinspires.ftc.teamcode.config.lib.LaunchArc;
 import org.firstinspires.ftc.teamcode.config.lib.RobotConstants;
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 
@@ -140,18 +141,31 @@ public class Chassis {
     }
 
     /**
-     * Finds the closest valid shooting pose for the given alliance within maxDistance.
+     * Finds the closest valid shooting pose along the launch arcs for the given alliance within maxDistance.
      *
      * @param alliance    RED or BLUE alliance.
-     * @param maxDistance Maximum distance in inches.
-     * @return The closest Pose within range, or null if none are within maxDistance.
+     * @param maxDistance Maximum capture distance in inches from the arc.
+     * @return The closest {@link Pose} on an alliance launch arc within range, or null if none qualify.
      */
     public Pose findClosestAlliancePose(Alliance alliance, double maxDistance) {
-        Pose current = getPose();
+        return findClosestArcPose(
+                getPose(),
+                RobotConstants.getLaunchArcs(alliance),
+                RobotConstants.LAUNCH_ARC_SPAN_DEGREES,
+                maxDistance
+        );
+    }
+
+    /**
+     * Projects {@code current} onto each candidate {@link LaunchArc} and returns the closest pose
+     * within {@code maxDistance}, or {@code null} if none are within range.
+     */
+    public static Pose findClosestArcPose(Pose current, LaunchArc[] arcs, double arcSpanDegrees, double maxDistance) {
         Pose closest = null;
         double minDistance = Double.MAX_VALUE;
 
-        for (Pose candidate : RobotConstants.getShootingPoses(alliance)) {
+        for (LaunchArc arc : arcs) {
+            Pose candidate = arc.closestPoseOnArc(current, arcSpanDegrees);
             double dist = current.distance(candidate);
             if (dist <= maxDistance && dist < minDistance) {
                 minDistance = dist;

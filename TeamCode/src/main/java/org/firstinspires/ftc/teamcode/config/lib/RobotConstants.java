@@ -52,11 +52,20 @@ public class RobotConstants {
     // Field Dimensions & Poses
     public static final double TILE_SIZE_INCHES = 24.0;
     public static final double HALF_TILE_INCHES = 12.0;
+    public static double LAUNCH_ARC_SPAN_DEGREES = 120.0;
+    public static double SNAP_CAPTURE_RADIUS_INCHES = HALF_TILE_INCHES;
+
     public static final Pose defaultPose = new Pose(131.75, 131.75, Math.toRadians(270));
-    public static final Pose rightRedShoot = new Pose(58.33, 11.66, Math.toRadians(270));
-    public static final Pose leftRedShoot = new Pose(58.33, 129.83, Math.toRadians(90));
-    public static final Pose rightBlueShoot = new Pose(81.91, 129.83, Math.toRadians(90));
-    public static final Pose leftBlueShoot = new Pose(81.91, 11.66, Math.toRadians(270));
+    public static final Pose AudienceRedShoot = new Pose(58.33, 11.66, Math.toRadians(270));
+    public static final Pose RearRedShoot = new Pose(58.33, 129.83, Math.toRadians(90));
+    public static final Pose RearBlueShoot = new Pose(81.91, 129.83, Math.toRadians(90));
+    public static final Pose AudienceBlueShoot = new Pose(81.91, 11.66, Math.toRadians(270));
+
+    // Launch Arcs
+    public static final LaunchArc RED_AUDIENCE_ARC = new LaunchArc(58.75, 58.75, AudienceRedShoot);
+    public static final LaunchArc RED_REAR_ARC = new LaunchArc(58.75, 82.75, RearRedShoot);
+    public static final LaunchArc BLUE_AUDIENCE_ARC = new LaunchArc(82.75, 58.75, AudienceBlueShoot);
+    public static final LaunchArc BLUE_REAR_ARC = new LaunchArc(82.75, 82.75, RearBlueShoot);
     // Shooter Velocity PIDF Coefficients
     public static double LEFT_SHOOTER_F = 13.0104;
     public static double LEFT_SHOOTER_P = 18.0734;
@@ -79,9 +88,23 @@ public class RobotConstants {
      */
     public static Pose[] getShootingPoses(Alliance alliance) {
         if (alliance == Alliance.RED) {
-            return new Pose[]{rightRedShoot, leftRedShoot};
+            return new Pose[]{AudienceRedShoot, RearRedShoot};
         } else {
-            return new Pose[]{rightBlueShoot, leftBlueShoot};
+            return new Pose[]{AudienceBlueShoot, RearBlueShoot};
+        }
+    }
+
+    /**
+     * Returns the launch arcs (Audience and Rear) for the specified alliance.
+     *
+     * @param alliance RED or BLUE alliance.
+     * @return Array of launch arcs for the alliance.
+     */
+    public static LaunchArc[] getLaunchArcs(Alliance alliance) {
+        if (alliance == Alliance.RED) {
+            return new LaunchArc[]{RED_AUDIENCE_ARC, RED_REAR_ARC};
+        } else {
+            return new LaunchArc[]{BLUE_AUDIENCE_ARC, BLUE_REAR_ARC};
         }
     }
 }
