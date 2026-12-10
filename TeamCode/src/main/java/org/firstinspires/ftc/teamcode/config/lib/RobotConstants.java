@@ -59,13 +59,13 @@ public class RobotConstants {
     public static final Pose leftBlueShoot = new Pose(81.91, 11.66, Math.toRadians(270));
     // Shooter Velocity PIDF Coefficients
     public static double LEFT_SHOOTER_F = 13.0104;
-    public static double LEFT_SHOOTER_P = 2.7845;
-    public static double LEFT_SHOOTER_I = 0.0000;
+    public static double LEFT_SHOOTER_P = 18.0734;
+    public static double LEFT_SHOOTER_I = 0.6450;
     public static double LEFT_SHOOTER_D = 0.0000;
 
-    public static double RIGHT_SHOOTER_F = 13.8236;
-    public static double RIGHT_SHOOTER_P = 8.9735;
-    public static double RIGHT_SHOOTER_I = 0.0330;
+    public static double RIGHT_SHOOTER_F = 14.2695;
+    public static double RIGHT_SHOOTER_P = 16.4049;
+    public static double RIGHT_SHOOTER_I = 0.5130;
     public static double RIGHT_SHOOTER_D = 0.0;
 
     private RobotConstants() {
